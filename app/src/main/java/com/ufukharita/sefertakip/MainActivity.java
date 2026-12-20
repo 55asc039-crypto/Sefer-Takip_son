@@ -10,7 +10,7 @@ import android.print.PrintJob;
 import android.print.PrintManager;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
-import android.webkit.PrintDocumentAdapter;
+import android.print.PrintDocumentAdapter;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
