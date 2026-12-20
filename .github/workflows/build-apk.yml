@@ -1,0 +1,50 @@
+name: Build Sefer Takip APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kaynak kodu indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.9 kur ve önbelleği ayarla
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Proje klasörünü belirle
+        id: project
+        shell: bash
+        run: |
+          if [ -f app/build.gradle ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [ -f SeferTakipAndroid/app/build.gradle ]; then
+            echo "dir=SeferTakipAndroid" >> "$GITHUB_OUTPUT"
+          else
+            echo "app/build.gradle bulunamadı. Proje dosyalarını kontrol edin." >&2
+            exit 1
+          fi
+
+      - name: APK oluştur
+        run: gradle --no-daemon -p "${{ steps.project.outputs.dir }}" assembleDebug
+
+      - name: APK dosyasını hazırla
+        run: cp "${{ steps.project.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk" Sefer-Takip.apk
+
+      - name: APK dosyasını indirilebilir yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sefer-Takip-APK
+          path: Sefer-Takip.apk
+          if-no-files-found: error
