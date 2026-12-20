@@ -1,0 +1,4 @@
+Bu proje Netlify üzerinden APK olarak derlenemez. Netlify web yayınlama içindir.
+APK derlemesi için GitHub Actions iş akışı eklendi: .github/workflows/build-apk.yml
+Projeyi GitHub'a yükleyip Actions sekmesinden “Build Sefer Takip APK” iş akışını çalıştırın.
+Başarılı derleme sonunda Actions > ilgili çalışma > Artifacts bölümünden APK'yı indirin.
